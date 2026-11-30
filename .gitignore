@@ -1,0 +1,7 @@
+# StudyBuddy AI — no secrets in this repo. Never commit .env or API keys.
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+.DS_Store

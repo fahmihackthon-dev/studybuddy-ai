@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyBuddy AI — Tutor &amp; Planner Pelajar</title>
+<meta name="description" content="StudyBuddy AI: AI study planner, quiz generator, Pomodoro focus timer dan habit tracker untuk pelajar. Gratis, tanpa akun, semua data tersimpan lokal.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">📚</span>
+    <div>
+      <h1>StudyBuddy <span>AI</span></h1>
+      <p class="tagline">Tutor &amp; Planner Pelajar — belajar lebih pintar, bukan lebih lama.</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="themeToggle" class="btn ghost" type="button" aria-label="Ganti tema">🌙 Mode Gelap</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Fitur StudyBuddy AI">
+  <button class="tab active" data-tab="planner" role="tab" aria-selected="true">🗓️ Planner</button>
+  <button class="tab" data-tab="quiz" role="tab" aria-selected="false">🧠 Quiz Generator</button>
+  <button class="tab" data-tab="focus" role="tab" aria-selected="false">⏱️ Focus &amp; Habit</button>
+  <button class="tab" data-tab="about" role="tab" aria-selected="false">ℹ️ Tentang</button>
+</nav>
+
+<main>
+  <!-- ============ PLANNER ============ -->
+  <section id="tab-planner" class="panel active" role="tabpanel">
+    <h2>AI Study Planner</h2>
+    <p class="lead">Masukkan mata kuliah, topik, dan tanggal ujian — StudyBuddy menyusun rencana belajar harian yang realistis, lengkap dengan sesi review dan latihan soal.</p>
+
+    <form id="plannerForm" class="card form-grid">
+      <label>Mata kuliah / mata pelajaran
+        <input id="plSubject" type="text" placeholder="cth: Matematika — Aljabar" required maxlength="80">
+      </label>
+      <label>Tanggal ujian / deadline
+        <input id="plDeadline" type="date" required>
+      </label>
+      <label>Jam belajar per hari
+        <input id="plHours" type="number" min="0.5" max="12" step="0.5" value="2" required>
+      </label>
+      <label class="full">Topik yang harus dikuasai (satu per baris)
+        <textarea id="plTopics" rows="5" placeholder="Persamaan linear&#10;Fungsi kuadrat&#10;Sistem persamaan&#10;Matriks dasar" required></textarea>
+      </label>
+      <label class="full">Tingkat kesulitan
+        <select id="plLevel">
+          <option value="pemula">Pemula — butuh banyak contoh</option>
+          <option value="menengah" selected>Menengah — sudah paham dasar</option>
+          <option value="lanjutan">Lanjutan — fokus latihan soal sulit</option>
+        </select>
+      </label>
+      <button class="btn primary full" type="submit">✨ Buat Rencana Belajar</button>
+    </form>
+
+    <div id="planSummary" class="card hidden"></div>
+    <div id="planOutput"></div>
+    <p class="hint">Rencana tersimpan otomatis di perangkat ini. Centang sesi yang selesai untuk melacak progres — tidak ada data yang dikirim ke server.</p>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="tab-quiz" class="panel" role="tabpanel">
+    <h2>Quiz Generator</h2>
+    <p class="lead">Ketik topik apa saja — StudyBuddy membuat 5 soal pilihan ganda beserta kunci jawaban dan skor akhir. Bank soal mencakup Matematika, Biologi, Sejarah, Bahasa Inggris, Pemrograman, Fisika, Kimia, dan Geografi; topik lain dibuat dari template soal adaptif.</p>
+
+    <form id="quizForm" class="card form-grid">
+      <label class="full">Topik kuis
+        <input id="qzTopic" type="text" placeholder="cth: fotosintesis, persamaan kuadrat, Perang Dunia II, Python" required maxlength="80">
+      </label>
+      <label>Jumlah soal
+        <select id="qzCount">
+          <option value="5" selected>5 soal</option>
+          <option value="10">10 soal</option>
+        </select>
+      </label>
+      <label>Tingkat kesulitan
+        <select id="qzLevel">
+          <option value="mudah">Mudah</option>
+          <option value="sedang" selected>Sedang</option>
+          <option value="sulit">Sulit</option>
+        </select>
+      </label>
+      <button class="btn primary full" type="submit">🧠 Buat Kuis</button>
+    </form>
+
+    <div id="quizMeta" class="card hidden"></div>
+    <form id="quizArea"></form>
+    <div id="quizResult" class="card hidden"></div>
+  </section>
+
+  <!-- ============ FOCUS ============ -->
+  <section id="tab-focus" class="panel" role="tabpanel">
+    <h2>Focus Timer &amp; Habit Tracker</h2>
+    <p class="lead">Teknik Pomodoro: 25 menit fokus, 5 menit istirahat. Selesaikan sesi untuk membangun streak kebiasaan belajarmu.</p>
+
+    <div class="focus-grid">
+      <div class="card timer-card">
+        <div class="mode-pills" role="group" aria-label="Mode timer">
+          <button class="pill active" data-mode="focus" type="button">🎯 Fokus 25 mnt</button>
+          <button class="pill" data-mode="short" type="button">☕ Istirahat 5 mnt</button>
+          <button class="pill" data-mode="long" type="button">🌿 Istirahat 15 mnt</button>
+        </div>
+        <div id="timerDisplay" class="timer" aria-live="polite">25:00</div>
+        <p id="timerStatus" class="muted">Siap fokus? Tekan mulai.</p>
+        <div class="timer-controls">
+          <button id="timerStart" class="btn primary" type="button">▶ Mulai</button>
+          <button id="timerReset" class="btn ghost" type="button">↺ Reset</button>
+        </div>
+        <div class="stats">
+          <div><strong id="statSessions">0</strong><span>Sesi fokus selesai</span></div>
+          <div><strong id="statMinutes">0</strong><span>Menit fokus total</span></div>
+          <div><strong id="statStreak">0 🔥</strong><span>Hari streak belajar</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🎯 Habit Tracker</h3>
+        <p class="muted">Tambah kebiasaan belajar, centang setiap hari, dan jaga streak-mu.</p>
+        <form id="habitForm" class="habit-form">
+          <input id="habitInput" type="text" placeholder="cth: Baca 30 menit, Latihan soal, Review catatan" maxlength="60" required>
+          <button class="btn primary" type="submit">+ Tambah</button>
+        </form>
+        <ul id="habitList" class="habit-list"></ul>
+        <p id="habitEmpty" class="muted">Belum ada kebiasaan. Tambahkan satu di atas 👆</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="tab-about" class="panel" role="tabpanel">
+    <h2>Tentang StudyBuddy AI</h2>
+    <div class="card">
+      <h3>Masalah</h3>
+      <p>Banyak pelajar Indonesia belajar tanpa rencana: menunda hingga H-1 ujian, tidak tahu topik mana yang lemah, dan sulit menjaga konsistensi. Aplikasi belajar yang ada umumnya berbayar, butuh akun, dan menyimpan data di server.</p>
+      <h3>Solusi</h3>
+      <p>StudyBuddy AI menggabungkan tiga alat belajar dalam satu aplikasi web gratis: <strong>AI Study Planner</strong> yang membagi topik ke sesi harian sampai deadline, <strong>Quiz Generator</strong> yang menguji pemahaman lewat soal pilihan ganda, dan <strong>Pomodoro + Habit Tracker</strong> yang menjaga fokus dan konsistensi harian.</p>
+      <h3>Privasi &amp; aksesibilitas</h3>
+      <ul>
+        <li>✅ 100% client-side — tanpa akun, tanpa server, tanpa biaya.</li>
+        <li>✅ Data tersimpan lokal (localStorage) di perangkat pengguna.</li>
+        <li>✅ Bisa dipakai offline setelah halaman dimuat; ringan dan cepat di HP spek rendah.</li>
+        <li>✅ Mode gelap/terang, teks besar, dan navigasi keyboard-friendly.</li>
+      </ul>
+      <h3>Teknologi</h3>
+      <p>HTML5 + CSS3 + JavaScript vanilla (tanpa framework, tanpa build step). Deploy statis ke layanan hosting gratis apa pun (Firebase Hosting, Vercel, Netlify, GitHub Pages).</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>StudyBuddy AI — dibuat oleh <strong>Fahmi Harun</strong> (Politeknik Caltex Riau) untuk pelajar Indonesia. Gratis &amp; open source (MIT).</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
