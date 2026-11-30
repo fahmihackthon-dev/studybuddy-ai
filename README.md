@@ -4,7 +4,7 @@
 
 ![Static](https://img.shields.io/badge/type-static%20web%20app-blue) ![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS%20vanilla-green) ![License](https://img.shields.io/badge/license-MIT-lightgrey) ![Offline](https://img.shields.io/badge/works-offline-orange)
 
-**Live demo:** _(isi URL hosting setelah deploy — Firebase Hosting / Vercel / Netlify / GitHub Pages)_
+**Live demo:** https://fahmihackthon-dev.github.io/studybuddy-ai/
 **Dibuat oleh:** Fahmi Harun — Politeknik Caltex Riau, Prodi Teknologi Rekayasa Komputer (Pekanbaru, Riau, Indonesia)
 
 ---
